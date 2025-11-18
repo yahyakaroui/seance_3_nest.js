@@ -1,0 +1,14 @@
+MoteurModule
+Le moteur génère la force nécessaire en fournissant de l'énergie mécanique via la méthode fournirEnergieAuGenerateur(). Il est le composant central sans lequel aucun autre système ne peut fonctionner. Quand le moteur démarre, il produit 100% de puissance mécanique qui est transmise au générateur.
+
+GenerateurModule
+L'alternateur, alimenté par le moteur, génère l'électricité en convertissant l'énergie mécanique reçue du moteur en énergie électrique. Il vérifie d'abord que le moteur est en marche via MoteurService.estEnMarche(), puis produit de l'électricité avec un rendement de 80%. Il gère un niveau d'énergie qui peut être consommé par les autres systèmes.
+
+PhareModule
+Le phare dépend du générateur pour fournir de l'éclairage en consommant 20% de l'énergie disponible. Avant de s'allumer, il vérifie via GenerateurService.peutAlimenter(20) si le générateur peut fournir suffisamment d'énergie. Sans électricité du générateur, les phares ne peuvent pas fonctionner.
+
+AudioModule
+Le système audio utilise l'électricité générée par l'alternateur en consommant 15% de l'énergie disponible. Il vérifie la disponibilité de l'énergie via GenerateurService.peutAlimenter(15) avant de pouvoir jouer de la musique. C'est un système de confort qui dépend entièrement de l'électricité produite par le générateur.
+
+VehiculeModule
+Le module principal orchestre le fonctionnement en coordonnant tous les autres modules selon une séquence précise : il démarre d'abord le moteur, puis active le générateur, ensuite allume les phares et enfin lance le système audio. Il gère les dépendances entre les modules et fournit une vue d'ensemble du statut du véhicule, assurant un fonctionnement coordonné et harmonieux de tous les systèmes.
